@@ -532,6 +532,14 @@ const THEMES = [
   { id: "halloween", name: "L'Halloween", words: [
     {fr:"la citrouille", e:"🎃"}, {fr:"le fantôme", e:"👻"}, {fr:"le sorcier", f:"la sorcière", e:"🧙‍♂️", ef:"🧙‍♀️"}, {fr:"la chauve-souris", e:"🦇"},
     {fr:"l'araignée", e:"🕷️"}, {fr:"les bonbons", e:"🍬"}, {fr:"le costume", e:"🎭"}, {fr:"la lune", e:"🌕"}, {fr:"le squelette", e:"💀"} ] },
+  { id: "sports", name: "Les sports", words: [
+    {fr:"le soccer", s:"jouer au soccer", e:"⚽"}, {fr:"le hockey", s:"jouer au hockey", e:"🏒"}, {fr:"le basketball", s:"jouer au basketball", e:"🏀"},
+    {fr:"la natation", s:"faire de la natation", e:"🏊", ef:"🏊‍♀️"}, {fr:"la danse", s:"faire de la danse", e:"🕺", ef:"💃"},
+    {fr:"la gymnastique", s:"faire de la gymnastique", e:"🤸", ef:"🤸‍♀️"}, {fr:"l'athlétisme", s:"faire de l'athlétisme", e:"🏃", ef:"🏃‍♀️"},
+    {fr:"le ballet", s:"faire du ballet", e:"🩰"}, {fr:"le karaté", s:"faire du karaté", e:"🥋"}, {fr:"le ski alpin", s:"faire du ski alpin", e:"⛷️"},
+    {fr:"le ski de fond", s:"faire du ski de fond", e:"🎿"}, {fr:"le kayak", s:"faire du kayak", e:"🛶"}, {fr:"le patinage", s:"faire du patinage", e:"⛸️"},
+    {fr:"la raquette", s:"faire de la raquette", svg:"snowshoe"},
+    {fr:"le cheerleading", s:"être meneur de claque", sf:"être meneuse de claque", e:"📣"} ] },
   { id: "souvenir", name: "Le jour du Souvenir", words: [
     {fr:"le coquelicot", svg:"poppy"}, {fr:"le soldat", e:"🪖"}, {fr:"l'ancien combattant", f:"l'ancienne combattante", e:"🎖️"}, {fr:"le monument", svg:"monument"},
     {fr:"la couronne", svg:"wreath"}, {fr:"le drapeau", svg:"flag"}, {fr:"la colombe", e:"🕊️"}, {fr:"la paix", e:"☮️"},
@@ -569,7 +577,7 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 const pickN = (a, n) => shuffle(a).slice(0, Math.min(n, a.length));
 const FR = w => (S.gender === "f" && w.f) ? w.f : w["fr"];
 const colName = c => (S.gender === "f" && FEM_COL[c]) ? FEM_COL[c] : c;
-const hasGender = t => t.words.some(w => w.f);
+const hasGender = t => t.words.some(w => w.f || w.ef || w.sf);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const flash = (el, cls) => { if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
@@ -617,6 +625,9 @@ const SVGS = {
   monument: '<svg viewBox="0 0 100 100"><rect x="4" y="88" width="92" height="9" rx="2" fill="#9C9384" stroke="#1F2A44" stroke-width="2.5"/><rect x="12" y="80" width="76" height="9" rx="2" fill="#C9C2B4" stroke="#1F2A44" stroke-width="2.5"/><rect x="22" y="30" width="56" height="51" fill="#C9C2B4" stroke="#1F2A44" stroke-width="2.5"/><rect x="18" y="24" width="64" height="7" rx="1.5" fill="#D6D0C3" stroke="#1F2A44" stroke-width="2.5"/><rect x="32" y="16" width="36" height="9" rx="1.5" fill="#C9C2B4" stroke="#1F2A44" stroke-width="2.5"/><polygon points="50,36 52,40 54,39 53,46 56,43 57,45 60,44 59,49 61,50 55,54 56,56 51,55 51,61 49,61 49,55 44,56 45,54 39,50 41,49 40,44 43,45 44,43 47,46 46,39 48,40" fill="#A0978A"/><circle cx="50" cy="74" r="9" fill="none" stroke="#3F6B46" stroke-width="5"/>' + PETALS4(50, 65, 3.5) + "</svg>",
   wreath: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="none" stroke="#3F6B46" stroke-width="16"/><circle cx="50" cy="50" r="32" fill="none" stroke="#5E8C61" stroke-width="10" stroke-dasharray="7 5"/>' +
     Array.from({length: 8}, (_, i) => PETALS4(50 + Math.cos(i * Math.PI / 4) * 32, 50 + Math.sin(i * Math.PI / 4) * 32, 7.5)).join("") + "</svg>",
+  snowshoe: '<svg viewBox="0 0 100 100"><g transform="rotate(-30 50 50)"><path d="M50 4 C 72 4, 80 30, 76 52 C 72 70, 58 80, 52 96 L48 96 C 42 80, 28 70, 24 52 C 20 30, 28 4, 50 4 Z" fill="#F4E6CC" stroke="#7A4A22" stroke-width="6"/>' +
+    '<path d="M34 22 L66 60 M66 22 L34 60 M30 36 L70 72 M70 36 L30 72 M40 14 L72 46 M60 14 L28 46" stroke="#B88A5A" stroke-width="2.5"/><path d="M28 30 L72 30 M26 50 L74 50" stroke="#7A4A22" stroke-width="5"/>' +
+    '<rect x="38" y="34" width="24" height="12" rx="4" fill="#C8102E" stroke="#1F2A44" stroke-width="2"/></g></svg>',
   flag: '<svg viewBox="0 0 100 100"><rect x="2" y="25" width="96" height="50" fill="#fff" stroke="#1F2A44" stroke-width="2.5"/><rect x="2" y="25" width="24" height="50" fill="#D7263D"/><rect x="74" y="25" width="24" height="50" fill="#D7263D"/><polygon points="50,29 53,36 56,34 55,46 60,40 62,43 67,42 65,50 68,51 58,59 59,63 51,62 51,72 49,72 49,62 41,63 42,59 32,51 35,50 33,42 38,43 40,40 45,46 44,34 47,36" fill="#D7263D"/><rect x="2" y="25" width="96" height="50" fill="none" stroke="#1F2A44" stroke-width="2.5"/></svg>'
 };
 function pic(w) {
@@ -1159,6 +1170,7 @@ function memoire() {
 const quoteIt = w => "« " + FR(w) + " »";
 const FRAMES = {
   besoins: w => ["J'ai besoin", w.s, "."],
+  sports: w => ["J'adore", (S.gender === "f" && w.sf) ? w.sf : w.s, "."],
   emotions: w => ["Je suis", FR(w), "."],
   couleurs: w => ["J'aime le", w.fr, "."],
   nombres: w => ["J'ai", FR(w), "ans."],
@@ -1752,6 +1764,7 @@ function magasin() {
 
 /* --- 23. Mini-histoires ---------------------------------------------------- */
 const STORIES = [
+  {t:"Mon sport préféré", e:"⚽", lines:[["🙋‍♀️","Je m'appelle Maya. J'adore le sport !"],["🏒","En hiver, je joue au hockey à l'aréna."],["🏊‍♀️","En été, je fais de la natation à la piscine."],["⚽","Mon sport préféré est le soccer, parce que c'est rapide."],["🏀","Mon ami Sam aime le basketball. Il joue au gymnase."],["🤔","Et toi ? Quel est ton sport préféré ?"]]},
   {t:"Bonjour, Léo !", e:"🙋", lines:[["🙋","Bonjour ! Je m'appelle Léo."],["🎂","J'ai dix ans."],["😀","Aujourd'hui, ça va bien."],["🐶","J'ai un chien. Il s'appelle Max."],["👋","Au revoir !"]]},
   {t:"Le chat de Mia", e:"🐱", lines:[["🐱","Mia a un petit chat."],["🐈‍⬛","Le chat est noir et blanc."],["🐟","Le chat aime le poisson."],["🛏️","Le chat dort sur le lit."],["❤️","Mia aime son chat."]]},
   {t:"Quel temps fait-il ?", e:"🌤️", lines:[["☀️","Lundi, il fait soleil."],["🌧️","Mardi, il pleut."],["☂️","J'ai mon parapluie."],["❄️","Mercredi, il neige !"],["⛄","Je fais un bonhomme de neige."]]},
