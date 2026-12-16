@@ -349,8 +349,20 @@ canvas#trace { display: block; width: 100%; touch-action: none; cursor: crosshai
 .dmodel .emoji { font-size: 48px; }
 
 /* bingo */
-.bingo { display: grid; gap: 10px; width: 100%; max-width: 440px; }
-.bcell { position: relative; aspect-ratio: 1; min-width: 0; border-radius: 16px; border: 3px solid var(--line); background: var(--card); display: grid; place-items: center; align-content: center; gap: 2px; padding: 4px; }
+.bingo { display: grid; gap: 6px; width: 100%; max-width: 440px; }
+.bingo.b5 { max-width: min(640px, 100%); } .bingo.b4 { max-width: 560px; }
+.bgrid { display: grid; gap: 8px; } .b5 .bgrid { gap: clamp(4px, 1.2vw, 8px); }
+.bhead { display: grid; gap: 8px; } .bhead span { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 5vw, 2.2rem); line-height: 1; color: var(--accent); text-align: center; }
+.bhead:empty { display: none; }
+.b5 .bcell { border-radius: clamp(8px, 2vw, 14px); border-width: 2px; }
+.b5 .bcell .p { font-size: clamp(28px, 8.5vw, 58px); } .b5 .bcell .p .week { font-size: clamp(6px, 1.5vw, 10px); }
+.bcell .svgpic { width: 1.3em; height: 1.3em; }
+.b5 .bcell .w { font-size: clamp(.55rem, 1.9vw, .8rem); }
+.b5 .bcell.on::after { font-size: 1rem; top: 1px; right: 4px; }
+.bcell.free { background: var(--ok-soft); border-color: var(--ok); } .bcell.free .w { font-family: var(--font-display); font-weight: 800; font-size: clamp(.6rem, 2.2vw, 1rem); color: var(--ok); }
+.bcell.free::after { content: "★"; }
+.bmode { justify-self: center; } .bnote { margin: 0; }
+.bcell { position: relative; aspect-ratio: 1; min-width: 0; cursor: pointer; color: var(--ink); font: inherit; overflow: hidden; border-radius: 16px; border: 3px solid var(--line); background: var(--card); display: grid; place-items: center; align-content: center; gap: 2px; padding: 4px; }
 .bcell .p { font-size: clamp(40px, 11vw, 64px); line-height: 1; } .bcell .p .week { font-size: clamp(28px, 7vw, 44px); }
 .bcell .w { font-weight: 700; font-size: .9rem; line-height: 1.1; text-align: center; }
 .bcell.on { border-color: var(--ok); background: var(--ok-soft); }
@@ -510,8 +522,13 @@ const THEMES = [
     {fr:"oui", e:"👍"}, {fr:"non", e:"👎"}, {fr:"ça va bien", e:"😀"}, {fr:"ça va mal", e:"😞"},
     {fr:"comme ci, comme ça", e:"😐"}, {fr:"bonne nuit", e:"🌙"},
     {fr:"bonsoir", e:"🌆"}, {fr:"s'il te plaît", e:"🤲"}, {fr:"de rien", e:"😊"}, {fr:"excuse-moi", e:"🙇"},
-    {fr:"à demain", e:"📅"}, {fr:"à bientôt", e:"🔜"}, {fr:"bienvenue", e:"🤗"}, {fr:"enchanté", f:"enchantée", e:"🤝"} ] },
-  { id: "couleurs", name: "Les couleurs", words: Object.keys(COLORS).map(k => ({fr:k, f:FEM_COL[k], color:COLORS[k]})) },
+    {fr:"à demain", e:"📅"}, {fr:"à bientôt", e:"🔜"}, {fr:"bienvenue", e:"🤗"}, {fr:"enchanté", f:"enchantée", e:"🤝"},
+    {fr:"pardon", e:"😅"}, {fr:"bonne journée", e:"🌻"}, {fr:"bonne fin de semaine", e:"🎉"}, {fr:"à plus tard", e:"👋🏽"}, {fr:"félicitations", e:"🥳"}, {fr:"bon appétit", e:"😋"} ] },
+  { id: "couleurs", name: "Les couleurs", words: Object.keys(COLORS).map(k => ({fr:k, f:FEM_COL[k], color:COLORS[k]})).concat([
+    // extra shades for the theme only (colouring activities keep the 11 basic colours); compound colours like « bleu clair » don't change in the feminine
+    {fr:"turquoise", color:"#1CC7C1"}, {fr:"beige", color:"#E8D5B0"}, {fr:"doré", f:"dorée", color:"#D4AF37"}, {fr:"argenté", f:"argentée", color:"#C3C7CF"},
+    {fr:"mauve", color:"#B98AD8"}, {fr:"bleu clair", color:"#9ED0FF"}, {fr:"bleu foncé", color:"#1D3F8C"}, {fr:"vert clair", color:"#A6EBA0"},
+    {fr:"vert foncé", color:"#1E6B35"}, {fr:"rose foncé", color:"#D6336C"}, {fr:"rouge foncé", color:"#8E1B26"}, {fr:"jaune pâle", color:"#FFF3B0"}, {fr:"gris foncé", color:"#4A4F57"} ]) },
   { id: "nombres", name: "Les nombres", words: NUMS.map((w, i) => (i % 10 === 1 && i !== 11 ? {fr:w, f:w.replace(/un$/, "une"), num:i} : {fr:w, num:i})) },
   { id: "classe", name: "La salle de classe", words: [
     {fr:"le crayon", e:"✏️"}, {fr:"le stylo", e:"🖊️"}, {fr:"le livre", e:"📕"}, {fr:"le cahier", e:"📓"},
@@ -519,7 +536,8 @@ const THEMES = [
     {fr:"l'ordinateur", e:"💻"}, {fr:"l'horloge", e:"🕒"},
     {fr:"le crayon de cire", e:"🖍️"}, {fr:"la feuille de papier", e:"📄"}, {fr:"le dossier", e:"📁"}, {fr:"le trombone", e:"📎"},
     {fr:"la punaise", e:"📌"}, {fr:"le globe terrestre", e:"🌍"}, {fr:"la porte", e:"🚪"}, {fr:"la fenêtre", e:"🪟"},
-    {fr:"la poubelle", e:"🗑️"}, {fr:"le calendrier", e:"📆"} ] },
+    {fr:"la poubelle", e:"🗑️"}, {fr:"le calendrier", e:"📆"},
+    {fr:"la calculatrice", e:"🧮"}, {fr:"la colle", e:"🧴"}, {fr:"le marqueur", e:"🖋️"}, {fr:"la carte", e:"🗺️"} ] },
   { id: "animaux", name: "Les animaux", words: [
     {fr:"le chat", e:"🐱"}, {fr:"le chien", e:"🐶"}, {fr:"l'oiseau", e:"🐦"}, {fr:"le poisson", e:"🐟"},
     {fr:"le lapin", f:"la lapine", e:"🐰"}, {fr:"le taureau", f:"la vache", e:"🐂", ef:"🐮"}, {fr:"le cheval", f:"la jument", e:"🐴"}, {fr:"le cochon", f:"la truie", e:"🐷"},
@@ -533,7 +551,11 @@ const THEMES = [
     {fr:"le cousin", f:"la cousine", e:"🧒", ef:"👱‍♀️"},
     {fr:"le bébé", e:"👶"},
     {fr:"les parents", e:"👫"}, {fr:"la famille", e:"👪"}, {fr:"le beau-père", f:"la belle-mère", e:"👨‍🦱", ef:"👩‍🦱"},
-    {fr:"l'animal de compagnie", e:"🐕"} ] },
+    {fr:"l'animal de compagnie", e:"🐕"},
+    {fr:"les grands-parents", e:"🧓"}, {fr:"les enfants", e:"🚸"}, {fr:"le fils", f:"la fille", e:"👦🏾", ef:"👧🏾"}, {fr:"le petit-fils", f:"la petite-fille", e:"👦🏻", ef:"👧🏻"},
+    {fr:"le neveu", f:"la nièce", e:"👦🏼", ef:"👧🏼"}, {fr:"le mari", f:"la femme", e:"🤵", ef:"👰"}, {fr:"les jumeaux", f:"les jumelles", e:"👯‍♂️", ef:"👯‍♀️"}, {fr:"le demi-frère", f:"la demi-sœur", e:"👱‍♂️", ef:"👱‍♀️"},
+    {fr:"l'arrière-grand-père", f:"l'arrière-grand-mère", e:"👴🏼", ef:"👵🏼"}, {fr:"le parent", e:"🧑‍🍼"}, {fr:"l'enfant", e:"🧒🏽"}, {fr:"l'adolescent", f:"l'adolescente", e:"🙋‍♂️", ef:"🙋‍♀️"},
+    {fr:"l'aîné", f:"l'aînée", e:"🧍‍♂️", ef:"🧍‍♀️"}, {fr:"la maison", e:"🏠"} ] },
   { id: "nourriture", name: "La nourriture", words: [
     {fr:"la pomme", e:"🍎"}, {fr:"la banane", e:"🍌"}, {fr:"le pain", e:"🍞"}, {fr:"le fromage", e:"🧀"},
     {fr:"le lait", e:"🥛"}, {fr:"la pizza", e:"🍕"}, {fr:"la carotte", e:"🥕"}, {fr:"le gâteau", e:"🎂"},
@@ -546,51 +568,73 @@ const THEMES = [
     {fr:"les bottes", e:"🥾"}, {fr:"le manteau", e:"🧥"}, {fr:"les mitaines", e:"🧤"}, {fr:"le foulard", e:"🧣"},
     {fr:"les bas", e:"🧦"}, {fr:"les souliers", e:"👟"},
     {fr:"le short", e:"🩳"}, {fr:"la chemise", e:"👔"}, {fr:"le chapeau", e:"👒"}, {fr:"les lunettes", e:"👓"},
-    {fr:"les lunettes de soleil", e:"🕶️"}, {fr:"le maillot de bain", e:"🩱"}, {fr:"les sandales", e:"🩴"} ] },
+    {fr:"les lunettes de soleil", e:"🕶️"}, {fr:"le maillot de bain", e:"🩱"}, {fr:"les sandales", e:"🩴"},
+    {fr:"le sac à main", e:"👜"}, {fr:"la montre", e:"⌚"}, {fr:"la bague", e:"💍"}, {fr:"les bottes de pluie", e:"👢"},
+    {fr:"le gilet", e:"🦺"}, {fr:"les pantoufles", e:"🥿"}, {fr:"le parapluie", e:"☂️"} ] },
   { id: "corps", name: "Le corps", words: [
     {fr:"les yeux", e:"👀"}, {fr:"le nez", e:"👃"}, {fr:"la bouche", e:"👄"}, {fr:"l'oreille", e:"👂"},
     {fr:"la main", e:"✋"}, {fr:"le pied", e:"🦶"}, {fr:"le bras", e:"💪"}, {fr:"la jambe", e:"🦵"}, {fr:"les dents", e:"🦷"},
     {fr:"la tête", e:"👤"}, {fr:"les cheveux", e:"💇"}, {fr:"la langue", e:"👅"}, {fr:"le doigt", e:"👆"},
-    {fr:"le pouce", e:"👍"}, {fr:"le cœur", e:"🫀"}, {fr:"le cerveau", e:"🧠"}, {fr:"les os", e:"🦴"} ] },
+    {fr:"le pouce", e:"👍"}, {fr:"le cœur", e:"🫀"}, {fr:"le cerveau", e:"🧠"}, {fr:"les os", e:"🦴"},
+    {fr:"l'œil", e:"👁️"}, {fr:"les ongles", e:"💅"}, {fr:"les poumons", e:"🫁"}, {fr:"les orteils", e:"👣"},
+    {fr:"le poing", e:"✊"}, {fr:"les sourcils", e:"🤨"}, {fr:"le visage", e:"🧑"} ] },
   { id: "meteo", name: "La météo", words: [
     {fr:"il fait soleil", e:"☀️"}, {fr:"il pleut", e:"🌧️"}, {fr:"il neige", e:"❄️"}, {fr:"il fait du vent", e:"💨"},
     {fr:"il fait chaud", e:"🥵"}, {fr:"il fait froid", e:"🥶"}, {fr:"il y a des nuages", e:"☁️"}, {fr:"il y a un orage", e:"⛈️"},
     {fr:"il fait beau", e:"😎"}, {fr:"il y a un arc-en-ciel", e:"🌈"}, {fr:"il y a du brouillard", e:"🌫️"}, {fr:"il y a une tornade", e:"🌪️"},
-    {fr:"il fait humide", e:"💦"}, {fr:"il fait frais", e:"🍂"} ] },
-  { id: "jours", name: "Les jours", words: DAYS.map((d, i) => ({fr:d, day:i})) },
+    {fr:"il fait humide", e:"💦"}, {fr:"il fait frais", e:"🍂"},
+    {fr:"il y a des éclairs", e:"⚡"}, {fr:"il tonne", e:"🌩️"}, {fr:"il y a des averses", e:"🌦️"}, {fr:"le ciel est gris", e:"🌥️"},
+    {fr:"la température", e:"🌡️"}, {fr:"le printemps", e:"🌱"}, {fr:"l'été", e:"🏖️"}, {fr:"l'automne", e:"🌾"}, {fr:"l'hiver", e:"☃️"}, {fr:"il fait nuit", e:"🌃"} ] },
+  { id: "jours", name: "Les jours et les mois", words: DAYS.map((d, i) => ({fr:d, day:i})).concat([
+    {fr:"janvier", e:"⛄"}, {fr:"février", e:"💝"}, {fr:"mars", e:"🪁"}, {fr:"avril", e:"☔"}, {fr:"mai", e:"🌷"}, {fr:"juin", e:"🎓"},
+    {fr:"juillet", e:"🍉"}, {fr:"août", e:"🌞"}, {fr:"septembre", e:"🚸"}, {fr:"octobre", e:"🌰"}, {fr:"novembre", e:"🍂"}, {fr:"décembre", e:"🎿"},
+    {fr:"aujourd'hui", e:"📍"}, {fr:"hier", e:"⏮️"}, {fr:"demain", e:"⏭️"}, {fr:"la semaine", e:"7️⃣"}, {fr:"la fin de semaine", e:"🛌"} ]) },
   { id: "besoins", name: "J'ai besoin de…", words: [
     {fr:"les toilettes", s:"d'aller aux toilettes", e:"🚻"}, {fr:"l'eau", s:"d'eau", e:"💧"}, {fr:"l'aide", s:"d'aide", e:"🙋"},
     {fr:"une pause", s:"d'une pause", e:"⏸️"}, {fr:"un crayon", s:"d'un crayon", e:"✏️"}, {fr:"un mouchoir", s:"d'un mouchoir", e:"🤧"},
     {fr:"bouger", s:"de bouger", e:"🏃"}, {fr:"une collation", s:"d'une collation", e:"🥪"},
     {fr:"un pansement", s:"d'un pansement", e:"🩹"}, {fr:"l'air frais", s:"d'air frais", e:"🍃"}, {fr:"le calme", s:"de calme", e:"🧘"},
-    {fr:"un livre", s:"d'un livre", e:"📗"}, {fr:"le bureau", s:"d'aller au bureau", e:"🏢"}, {fr:"manger", s:"de manger", e:"🍽️"} ] },
+    {fr:"un livre", s:"d'un livre", e:"📗"}, {fr:"le bureau", s:"d'aller au bureau", e:"🏢"}, {fr:"manger", s:"de manger", e:"🍽️"},
+    {fr:"un câlin", s:"d'un câlin", e:"🫂"}, {fr:"dormir", s:"de dormir", e:"😪"}, {fr:"l'infirmerie", s:"d'aller à l'infirmerie", e:"🏥"}, {fr:"parler", s:"de parler", e:"💬"},
+    {fr:"réfléchir", s:"de réfléchir", e:"🤔"}, {fr:"plus de temps", s:"de plus de temps", e:"⌛"}, {fr:"des ciseaux", s:"de ciseaux", e:"✂️"}, {fr:"un papier", s:"d'un papier", e:"📃"},
+    {fr:"un ami", s:"d'un ami", e:"🫶"}, {fr:"la musique", s:"d'écouter de la musique", e:"🎧"} ] },
   { id: "emotions", name: "Les émotions", words: [
     {fr:"content", f:"contente", e:"😀"}, {fr:"triste", e:"😢"}, {fr:"fâché", f:"fâchée", e:"😠"}, {fr:"fatigué", f:"fatiguée", e:"😴"},
     {fr:"calme", e:"😌"}, {fr:"nerveux", f:"nerveuse", e:"😬"}, {fr:"surpris", f:"surprise", e:"😮"}, {fr:"malade", e:"🤒"},
     {fr:"heureux", f:"heureuse", e:"😊"}, {fr:"excité", f:"excitée", e:"🤩"}, {fr:"timide", e:"😳"}, {fr:"inquiet", f:"inquiète", e:"😟"},
-    {fr:"confus", f:"confuse", e:"😕"}, {fr:"effrayé", f:"effrayée", e:"😨"}, {fr:"fier", f:"fière", e:"🏆"} ] },
+    {fr:"confus", f:"confuse", e:"😕"}, {fr:"effrayé", f:"effrayée", e:"😨"}, {fr:"fier", f:"fière", e:"🏆"},
+    {fr:"jaloux", f:"jalouse", e:"😒"}, {fr:"ennuyé", f:"ennuyée", e:"🥱"}, {fr:"gêné", f:"gênée", e:"😖"}, {fr:"frustré", f:"frustrée", e:"😤"},
+    {fr:"déçu", f:"déçue", e:"😔"}, {fr:"stressé", f:"stressée", e:"😰"}, {fr:"curieux", f:"curieuse", e:"🧐"}, {fr:"reconnaissant", f:"reconnaissante", e:"🥰"}, {fr:"en colère", e:"😡"} ] },
   { id: "consignes", name: "Les consignes", words: [
     {fr:"écoute", e:"👂"}, {fr:"regarde", e:"👀"}, {fr:"assieds-toi", e:"🪑"}, {fr:"lève-toi", e:"🧍"},
     {fr:"lève la main", e:"✋"}, {fr:"range tes affaires", e:"🧺"}, {fr:"aligne-toi", e:"🚶"}, {fr:"chut !", e:"🤫"},
     {fr:"lis", e:"📖"}, {fr:"écris", e:"✍️"},
     {fr:"dessine", e:"🖌️"}, {fr:"colorie", e:"🎨"}, {fr:"répète", e:"🔁"}, {fr:"parle", e:"🗣️"},
-    {fr:"attends", e:"⏳"}, {fr:"arrête", e:"🛑"}, {fr:"lave-toi les mains", e:"🧼"}, {fr:"ferme la porte", e:"🚪"} ] },
+    {fr:"attends", e:"⏳"}, {fr:"arrête", e:"🛑"}, {fr:"lave-toi les mains", e:"🧼"}, {fr:"ferme la porte", e:"🚪"},
+    {fr:"compte", e:"🔢"}, {fr:"chante", e:"🎤"}, {fr:"pointe", e:"👉"}, {fr:"découpe", e:"✂️"}, {fr:"colle", e:"🧴"}, {fr:"ouvre ton cahier", e:"📒"} ] },
   { id: "ecole", name: "L'école", words: [
     {fr:"la classe", e:"🏫"}, {fr:"le gymnase", e:"🏀"}, {fr:"la bibliothèque", e:"📚"}, {fr:"le bureau", e:"🗂️"},
     {fr:"la cour", e:"🛝"}, {fr:"l'autobus", e:"🚌"}, {fr:"l'enseignant", f:"l'enseignante", e:"🧑‍🏫"},
     {fr:"l'ami", f:"l'amie", e:"🧑‍🤝‍🧑"}, {fr:"la récréation", e:"⚽"},
     {fr:"la cafétéria", e:"🍱"}, {fr:"le directeur", f:"la directrice", e:"👨‍💼", ef:"👩‍💼"}, {fr:"le concierge", f:"la concierge", e:"🧽"},
-    {fr:"le casier", e:"🔒"}, {fr:"les mathématiques", e:"➗"}, {fr:"les sciences", e:"🔬"}, {fr:"la musique", e:"🎵"}, {fr:"les arts", e:"🖼️"} ] },
+    {fr:"le casier", e:"🔒"}, {fr:"les mathématiques", e:"➗"}, {fr:"les sciences", e:"🔬"}, {fr:"la musique", e:"🎵"}, {fr:"les arts", e:"🖼️"},
+    {fr:"la salle de bain", e:"🚽"}, {fr:"l'éducation physique", e:"🤾"}, {fr:"les devoirs", e:"📝"}, {fr:"l'élève", e:"🧑‍🎓"},
+    {fr:"l'horaire", e:"🕘"}, {fr:"la sortie éducative", e:"🚍"}, {fr:"la géographie", e:"🌎"} ] },
   { id: "routine", name: "La routine du matin", words: [
     {fr:"Quelle est la date ?", e:"📅"}, {fr:"Quel temps fait-il ?", e:"🌤️"}, {fr:"Comment ça va ?", e:"🙂"},
     {fr:"présent", f:"présente", e:"🙋"}, {fr:"Je m'appelle…", e:"📛"}, {fr:"Bonne journée !", e:"🌞"},
     {fr:"Quel jour sommes-nous ?", e:"🗓️"}, {fr:"Hier, c'était…", e:"⏪"}, {fr:"Demain, ce sera…", e:"⏩"},
-    {fr:"absent", f:"absente", e:"🚫"}, {fr:"Bonjour, la classe !", e:"🌅"}, {fr:"Comment t'appelles-tu ?", e:"❓"} ] },
+    {fr:"absent", f:"absente", e:"🚫"}, {fr:"Bonjour, la classe !", e:"🌅"}, {fr:"Comment t'appelles-tu ?", e:"❓"},
+    {fr:"Bonjour, madame !", e:"👩‍🏫"}, {fr:"Bonjour, monsieur !", e:"👨‍🏫"}, {fr:"Je vais bien, merci.", e:"😁"}, {fr:"Et toi ?", e:"🫵"},
+    {fr:"Quelle heure est-il ?", e:"🕰️"}, {fr:"Qui est absent ?", e:"🔍"}, {fr:"On commence !", e:"🚀"}, {fr:"Quelle saison sommes-nous ?", e:"🌸"},
+    {fr:"Aujourd'hui, c'est…", e:"🔆"}, {fr:"Il est huit heures.", e:"🕗"}, {fr:"C'est l'heure du dîner.", e:"🥙"}, {fr:"Au revoir, la classe !", e:"🌇"} ] },
   { id: "halloween", name: "L'Halloween", words: [
     {fr:"la citrouille", e:"🎃"}, {fr:"le fantôme", e:"👻"}, {fr:"le sorcier", f:"la sorcière", e:"🧙‍♂️", ef:"🧙‍♀️"}, {fr:"la chauve-souris", e:"🦇"},
     {fr:"l'araignée", e:"🕷️"}, {fr:"les bonbons", e:"🍬"}, {fr:"le costume", e:"🎭"}, {fr:"la lune", e:"🌕"}, {fr:"le squelette", e:"💀"},
     {fr:"le chat noir", e:"🐈‍⬛"}, {fr:"le vampire", f:"la vampire", e:"🧛‍♂️", ef:"🧛‍♀️"}, {fr:"le zombie", e:"🧟"}, {fr:"la toile d'araignée", e:"🕸️"},
-    {fr:"le balai", e:"🧹"}, {fr:"le hibou", e:"🦉"}, {fr:"la maison hantée", e:"🏚️"}, {fr:"le loup-garou", e:"🐺"} ] },
+    {fr:"le balai", e:"🧹"}, {fr:"le hibou", e:"🦉"}, {fr:"la maison hantée", e:"🏚️"}, {fr:"le loup-garou", e:"🐺"},
+    {fr:"le monstre", e:"👹"}, {fr:"le pirate", e:"🏴‍☠️"}, {fr:"le prince", f:"la princesse", e:"🤴", ef:"👸"}, {fr:"le super-héros", f:"la super-héroïne", e:"🦸‍♂️", ef:"🦸‍♀️"},
+    {fr:"l'extraterrestre", e:"👽"}, {fr:"le dragon", e:"🐉"}, {fr:"le robot", e:"🤖"} ] },
   { id: "sports", name: "Les sports", words: [
     {fr:"le soccer", s:"jouer au soccer", e:"⚽"}, {fr:"le hockey", s:"jouer au hockey", e:"🏒"}, {fr:"le basketball", s:"jouer au basketball", e:"🏀"},
     {fr:"la natation", s:"faire de la natation", e:"🏊", ef:"🏊‍♀️"}, {fr:"la danse", s:"faire de la danse", e:"🕺", ef:"💃"},
@@ -600,17 +644,24 @@ const THEMES = [
     {fr:"la raquette", s:"faire de la raquette", svg:"snowshoe"},
     {fr:"le cheerleading", s:"être meneur de claque", sf:"être meneuse de claque", e:"📣"},
     {fr:"le baseball", s:"jouer au baseball", e:"⚾"}, {fr:"le volleyball", s:"jouer au volleyball", e:"🏐"}, {fr:"le tennis", s:"jouer au tennis", e:"🎾"},
-    {fr:"le football", s:"jouer au football", e:"🏈"}, {fr:"le vélo", s:"faire du vélo", e:"🚴", ef:"🚴‍♀️"}, {fr:"la planche à roulettes", s:"faire de la planche à roulettes", e:"🛹"} ] },
+    {fr:"le football", s:"jouer au football", e:"🏈"}, {fr:"le vélo", s:"faire du vélo", e:"🚴", ef:"🚴‍♀️"}, {fr:"la planche à roulettes", s:"faire de la planche à roulettes", e:"🛹"},
+    {fr:"le golf", s:"jouer au golf", e:"⛳"}, {fr:"la boxe", s:"faire de la boxe", e:"🥊"}, {fr:"le badminton", s:"jouer au badminton", e:"🏸"} ] },
   { id: "souvenir", name: "Le jour du Souvenir", words: [
     {fr:"le coquelicot", svg:"poppy"}, {fr:"le soldat", e:"🪖"}, {fr:"l'ancien combattant", f:"l'ancienne combattante", e:"🎖️"}, {fr:"le monument", svg:"monument"},
     {fr:"la couronne", svg:"wreath"}, {fr:"le drapeau", svg:"flag"}, {fr:"la colombe", e:"🕊️"}, {fr:"la paix", e:"☮️"},
     {fr:"le silence", e:"🤫"}, {fr:"se souvenir", e:"💭"},
-    {fr:"la trompette", e:"🎺"}, {fr:"le 11 novembre", e:"🗓️"}, {fr:"l'infirmier", f:"l'infirmière", e:"🧑‍⚕️"} ] },
+    {fr:"la trompette", e:"🎺"}, {fr:"le 11 novembre", e:"🗓️"}, {fr:"l'infirmier", f:"l'infirmière", e:"🧑‍⚕️"},
+    {fr:"la médaille", e:"🏅"}, {fr:"l'avion", e:"✈️"}, {fr:"le navire", e:"🚢"}, {fr:"la cérémonie", e:"👥"},
+    {fr:"la minute de silence", e:"⏱️"}, {fr:"la flamme", e:"🔥"}, {fr:"la lettre", e:"✉️"}, {fr:"la photo", e:"📷"},
+    {fr:"le pilote", f:"la pilote", e:"🧑‍✈️"}, {fr:"le marin", f:"la marin", e:"⚓"}, {fr:"le respect", e:"🫡"} ] },
   { id: "hiver", name: "L'hiver", words: [
     {fr:"la neige", e:"🌨️"}, {fr:"le bonhomme de neige", e:"⛄"}, {fr:"le traîneau", e:"🛷"}, {fr:"les patins", e:"⛸️"},
     {fr:"la glace", e:"🧊"}, {fr:"le chocolat chaud", e:"☕"}, {fr:"le ski", e:"🎿"}, {fr:"le pingouin", e:"🐧"},
     {fr:"le flocon de neige", e:"❄️"}, {fr:"les mitaines", e:"🧤"}, {fr:"le foulard", e:"🧣"}, {fr:"le sapin", e:"🌲"},
-    {fr:"la planche à neige", e:"🏂"}, {fr:"la montagne", e:"🏔️"} ] },
+    {fr:"la planche à neige", e:"🏂"}, {fr:"la montagne", e:"🏔️"},
+    {fr:"le phoque", e:"🦭"}, {fr:"la tuque", e:"🧶"}, {fr:"la patinoire", e:"🏟️"}, {fr:"le vent froid", e:"🌬️"},
+    {fr:"la boule de neige", e:"⚪"}, {fr:"le chalet", e:"🏡"}, {fr:"les lunettes de ski", e:"🥽"}, {fr:"le feu de foyer", e:"🪵"},
+    {fr:"le caribou", e:"🦌"}, {fr:"l'aurore boréale", e:"🌌"} ] },
   { id: "bingohiver", name: "Bingo de l'hiver", words: [
     {fr:"la neige", img:"bingo-hiver/la-neige.jpg"}, {fr:"le froid", img:"bingo-hiver/le-froid.jpg"}, {fr:"le chocolat chaud", img:"bingo-hiver/le-chocolat-chaud.jpg"}, {fr:"un ange de neige", img:"bingo-hiver/un-ange-de-neige.jpg"},
     {fr:"une boule de neige", img:"bingo-hiver/une-boule-de-neige.jpg"}, {fr:"le ski", img:"bingo-hiver/le-ski.jpg"}, {fr:"un flocon de neige", img:"bingo-hiver/un-flocon-de-neige.jpg"}, {fr:"la musique", img:"bingo-hiver/la-musique.jpg"},
@@ -622,12 +673,16 @@ const THEMES = [
     {fr:"le père Noël", f:"la mère Noël", e:"🎅", ef:"🤶"}, {fr:"le cadeau", e:"🎁"}, {fr:"le sapin", e:"🎄"}, {fr:"l'étoile", e:"⭐"},
     {fr:"la cloche", e:"🔔"}, {fr:"le renne", e:"🦌"}, {fr:"la chandelle", e:"🕯️"}, {fr:"le biscuit", e:"🍪"},
     {fr:"le lutin", f:"la lutine", e:"🧝‍♂️", ef:"🧝‍♀️"}, {fr:"le ruban", e:"🎀"}, {fr:"la carte de vœux", e:"💌"}, {fr:"les lumières", e:"💡"},
-    {fr:"le bas de Noël", e:"🧦"}, {fr:"le traîneau", e:"🛷"} ] },
+    {fr:"le bas de Noël", e:"🧦"}, {fr:"le traîneau", e:"🛷"},
+    {fr:"la guirlande", e:"🎊"}, {fr:"le houx", e:"🌿"}, {fr:"le chocolat", e:"🍫"}, {fr:"la dinde", e:"🦃"},
+    {fr:"le chant de Noël", e:"🎶"}, {fr:"le jouet", e:"🧸"}, {fr:"le train", e:"🚂"}, {fr:"la poupée", e:"🪆"}, {fr:"Joyeux Noël !", e:"✨"}, {fr:"la tarte", e:"🥧"} ] },
   { id: "canada", name: "Le Canada", words: [
     {fr:"le hockey", e:"🏒"}, {fr:"la feuille d'érable", e:"🍁"}, {fr:"le sirop d'érable", e:"🥞"}, {fr:"le castor", e:"🦫"},
     {fr:"l'orignal", e:"🫎"}, {fr:"le canot", e:"🛶"}, {fr:"la poutine", e:"🍟"}, {fr:"l'ours polaire", e:"🐻‍❄️"}, {fr:"le lac", e:"🏞️"},
     {fr:"le drapeau", svg:"flag"}, {fr:"la crosse", e:"🥍"}, {fr:"la forêt", e:"🌳"}, {fr:"les chutes du Niagara", e:"🌊"},
-    {fr:"la cabane à sucre", e:"🛖"}, {fr:"les bleuets", e:"🫐"} ] }
+    {fr:"la cabane à sucre", e:"🛖"}, {fr:"les bleuets", e:"🫐"},
+    {fr:"la tour CN", e:"🗼"}, {fr:"la bernache", e:"🪿"}, {fr:"la baleine", e:"🐋"}, {fr:"les Rocheuses", e:"⛰️"},
+    {fr:"la ville", e:"🏙️"}, {fr:"le parlement", e:"🏛️"}, {fr:"le loup", e:"🐺"}, {fr:"la coupe Stanley", e:"🏆"}, {fr:"le bison", e:"🦬"} ] }
 ];
 
 /* ------------------------------------------------------------------ state + storage */
@@ -764,7 +819,7 @@ const ACTS = [
   {id:"enregistre", st:"parler", t:"Enregistre-toi", d:"Dis le mot au micro. Écoute ta voix.", uses:"thème · micro", bg:"", fg:"#1E7A4C"},
   {id:"vraifaux", st:"ecouter", t:"Vrai ou faux", d:"Écoute. C'est le bon mot pour l'image ?", uses:"thème", bg:"", fg:"#1E7A4C"},
   {id:"dessine", st:"ecouter", t:"Écoute et dessine", d:"Écoute la consigne et dessine-la.", uses:"couleurs", bg:"", fg:"#B85A00"},
-  {id:"bingo", st:"ecouter", t:"Bingo", d:"Écoute les mots. Trois en ligne, c'est gagné !", uses:"thème", bg:"", fg:"#7A4CC2"},
+  {id:"bingo", st:"ecouter", t:"Bingo", d:"Ta carte de bingo 5×5 à l'écran. Cinq en ligne, c'est gagné !", uses:"thème", bg:"", fg:"#7A4CC2"},
   {id:"tourne", st:"parler", t:"Tourne et dis", d:"Fais tourner la roue. Dis le mot.", uses:"thème", bg:"", fg:"#B3122A"},
   {id:"des", st:"parler", t:"Les dés de conversation", d:"Lance le dé. Pose la question à un ami.", uses:"avec un ami", bg:"", fg:"#2B5FD9"},
   {id:"magasin", st:"parler", t:"Au magasin", d:"Demande des articles. « Je voudrais… »", uses:"jeu de rôle", bg:"", fg:"#0F6F80"},
@@ -1693,38 +1748,74 @@ function dessine() {
 
 /* --- 19. Bingo ------------------------------------------------------------- */
 function bingo() {
-  const act = shell("bingo", "Écoute le mot. Si tu as l'image sur ta carte, touche-la. Trois images en ligne → Bingo !");
+  const all = theme().words;
+  // biggest board this theme can fill: 5×5 needs 24 words (+ free centre), 4×4 needs 16, 3×3 needs 8 (+ free centre)
+  const side = all.length >= 24 ? 5 : all.length >= 16 ? 4 : all.length >= 8 ? 3 : 2;
+  const act = shell("bingo", "Ton enseignant(e) fait tourner la roue et dit un mot. Si tu as l'image sur ta carte, touche-la. " + ["", "", "Deux", "Trois", "Quatre", "Cinq"][side] + " images en ligne → crie « Bingo ! »");
+  const free = side % 2 ? (side * side - 1) / 2 : -1, need = side * side - (free >= 0 ? 1 : 0);
+  const key = "bingo-" + S.theme;
+  let mode = store.get("bingo-mode", "classe");
+  let st = store.get(key, null);
+  if (!st || st.side !== side || !Array.isArray(st.card) || st.card.some(k => k >= all.length)) st = null;
+  function fresh() {
+    const ks = pickN(all.map((_, k) => k), need);
+    if (free >= 0) ks.splice(free, 0, -1);
+    st = {side, card: ks, marked: free >= 0 ? [free] : [], done: false}; store.set(key, st);
+  }
+  if (!st) fresh();
+  const lines = [];
+  for (let r = 0; r < side; r++) { lines.push([...Array(side)].map((_, c) => r * side + c)); lines.push([...Array(side)].map((_, c) => c * side + r)); }
+  lines.push([...Array(side)].map((_, c) => c * side + c)); lines.push([...Array(side)].map((_, c) => c * side + side - 1 - c));
+  let calls = [], ci = -1;
   function draw() {
-    const words = theme().words, side = words.length >= 9 ? 3 : 2;
-    const card = pickN(words, side * side);
-    let calls = shuffle(words), called = new Set(), ci = -1, done = false;
-    const marked = new Set();
+    calls = shuffle(all.map((_, k) => k)); ci = -1;
     act.innerHTML =
-      '<div class="flash"><div class="btns"><button class="btn main" id="call">📣 Appelle un mot</button><button class="btn" id="again" disabled>🔁 Réécoute</button><span class="counter" id="cnt" style="align-self:center"></span></div>' +
-      '<div class="bingo" style="grid-template-columns:repeat(' + side + ',minmax(0,1fr))">' + card.map((w, k) => '<button class="bcell" data-k="' + k + '"><span class="p">' + pic(w) + '</span><span class="w"></span></button>').join("") + "</div>" +
+      '<div class="flash"><div class="gseg bmode" role="group" aria-label="Qui appelle les mots ?">' +
+        '<button data-m="classe" aria-pressed="' + (mode === "classe") + '">🎡 Avec la classe</button><button data-m="seul" aria-pressed="' + (mode === "seul") + '">🔊 Seul</button></div>' +
+      (mode === "seul" ? '<div class="btns"><button class="btn main" id="call">📣 Appelle un mot</button><button class="btn" id="again" disabled>🔁 Réécoute</button><span class="counter" id="cnt" style="align-self:center"></span></div>'
+        : '<p class="how bnote">Écoute le mot de la roue. Touche l\'image si tu l\'as. Touche encore pour l\'effacer.</p>') +
+      '<div class="bingo b' + side + '"><div class="bhead" style="grid-template-columns:repeat(' + side + ',minmax(0,1fr))">' + (side === 5 ? "BINGO".split("").map(l => "<span>" + l + "</span>").join("") : "") + "</div>" +
+      '<div class="bgrid" style="grid-template-columns:repeat(' + side + ',minmax(0,1fr))">' + st.card.map((k, i) => k < 0
+        ? '<div class="bcell free on" aria-label="Case gratuite"><span class="w">GRATUIT</span></div>'
+        : '<button class="bcell' + (st.marked.includes(i) ? " on" : "") + '" data-i="' + i + '" aria-label="' + esc(FR(all[k])) + '"><span class="p">' + pic(all[k]) + '</span><span class="w">' + (st.marked.includes(i) ? esc(FR(all[k])) : "") + "</span></button>").join("") + "</div></div>" +
       '<div class="feedback" id="fb" aria-live="polite"></div>' +
-      '<div class="btns"><button class="btn" id="new">🔀 Nouvelle carte</button></div>' +
-      '<div class="bravo" id="bravo">Bingo ! 🎉</div></div>';
+      '<div class="bravo' + (st.done ? " show" : "") + '" id="bravo">Bingo ! 🎉</div>' +
+      '<div class="btns"><button class="btn" id="new">🔀 Nouvelle carte</button></div></div>';
     const fb = $("#fb", act);
-    const lines = [];
-    for (let r = 0; r < side; r++) { lines.push([...Array(side)].map((_, c) => r * side + c)); lines.push([...Array(side)].map((_, c) => c * side + r)); }
-    lines.push([...Array(side)].map((_, c) => c * side + c)); lines.push([...Array(side)].map((_, c) => c * side + side - 1 - c));
-    $("#call", act).onclick = () => {
-      if (ci + 1 >= calls.length) { fb.className = "feedback"; fb.textContent = "Tous les mots sont appelés. Nouvelle carte ?"; return; }
-      ci++; called.add(calls[ci]); speak(FR(calls[ci]));
-      $("#again", act).disabled = false; $("#cnt", act).textContent = "Mot " + (ci + 1) + " / " + calls.length;
-      fb.className = "feedback"; fb.textContent = "";
+    $$(".bmode button", act).forEach(b => b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; store.set("bingo-mode", mode); draw(); });
+    let armed = false;
+    $("#new", act).onclick = () => {
+      if (st.marked.length > (free >= 0 ? 1 : 0) && !armed) { armed = true; $("#new", act).textContent = "Sûr ? Touche encore"; setTimeout(() => { armed = false; const b = $("#new", act); if (b) b.textContent = "🔀 Nouvelle carte"; }, 3000); return; }
+      fresh(); draw();
     };
-    $("#again", act).onclick = () => { if (ci >= 0) speak(FR(calls[ci])); };
-    $$(".bcell", act).forEach(b => b.onclick = () => {
-      const k = +b.dataset.k, w = card[k];
-      if (marked.has(k)) { speak(FR(w)); return; }
-      if (called.has(w)) {
-        marked.add(k); b.classList.add("on"); $(".w", b).textContent = FR(w); flash(b, "pop"); speak(FR(w));
-        if (!done && lines.some(L => L.every(x => marked.has(x)))) { done = true; $("#bravo", act).classList.add("show"); fb.className = "feedback ok"; fb.textContent = praise(); setTimeout(() => speak("Bingo !"), 900); }
-      } else { flash(b, "shake"); fb.className = "feedback try"; fb.textContent = ci < 0 ? "Touche d'abord « Appelle un mot »." : "Pas encore ! Écoute bien."; }
+    const check = () => {
+      const win = lines.some(L => L.every(x => st.marked.includes(x)));
+      if (win && !st.done) { st.done = true; $("#bravo", act).classList.add("show"); fb.className = "feedback ok"; fb.textContent = praise() + (mode === "classe" ? " Lève la main et crie « Bingo ! »" : ""); setTimeout(() => speak("Bingo !"), 900); }
+      if (!win && st.done) { st.done = false; $("#bravo", act).classList.remove("show"); fb.textContent = ""; }
+      store.set(key, st);
+    };
+    const mark = (b, i, on) => {
+      const w = all[st.card[i]];
+      if (on) { st.marked.push(i); b.classList.add("on"); $(".w", b).textContent = FR(w); flash(b, "pop"); }
+      else { st.marked = st.marked.filter(x => x !== i); b.classList.remove("on"); $(".w", b).textContent = ""; }
+      check();
+    };
+    if (mode === "seul") {
+      $("#call", act).onclick = () => {
+        if (ci + 1 >= calls.length) { fb.className = "feedback"; fb.textContent = "Tous les mots sont appelés. Nouvelle carte ?"; return; }
+        ci++; speak(FR(all[calls[ci]]));
+        $("#again", act).disabled = false; $("#cnt", act).textContent = "Mot " + (ci + 1) + " / " + calls.length;
+        fb.className = "feedback"; fb.textContent = "";
+      };
+      $("#again", act).onclick = () => { if (ci >= 0) speak(FR(all[calls[ci]])); };
+    }
+    $$("button.bcell", act).forEach(b => b.onclick = () => {
+      const i = +b.dataset.i, k = st.card[i], on = st.marked.includes(i);
+      if (mode === "classe") { mark(b, i, !on); if (!on) speak(FR(all[k])); return; }
+      if (on) { speak(FR(all[k])); return; }
+      if (calls.slice(0, ci + 1).includes(k)) { mark(b, i, true); speak(FR(all[k])); }
+      else { flash(b, "shake"); fb.className = "feedback try"; fb.textContent = ci < 0 ? "Touche d'abord « Appelle un mot »." : "Pas encore ! Écoute bien."; }
     });
-    $("#new", act).onclick = draw;
   }
   draw();
 }
