@@ -494,7 +494,8 @@ html.calm *, html.calm *::before, html.calm *::after { animation: none !importan
 "use strict";
 
 /* ------------------------------------------------------------------ vocabulary */
-const NUMS = ["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf","vingt"];
+const NUMS = ["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf","vingt",
+  "vingt et un","vingt-deux","vingt-trois","vingt-quatre","vingt-cinq","vingt-six","vingt-sept","vingt-huit","vingt-neuf","trente","trente et un"];
 const COLORS = {
   rouge: "#E63946", bleu: "#3A86FF", jaune: "#FFD23F", vert: "#2DC653", orange: "#FB8500",
   violet: "#8338EC", rose: "#FF8FC7", noir: "#22223B", blanc: "#FFFFFF", brun: "#8B5A2B", gris: "#9AA5B1"
@@ -507,58 +508,89 @@ const THEMES = [
   { id: "salut", name: "Les salutations", words: [
     {fr:"bonjour", e:"🙋"}, {fr:"salut", e:"👋"}, {fr:"au revoir", e:"🚶"}, {fr:"merci", e:"🙏"},
     {fr:"oui", e:"👍"}, {fr:"non", e:"👎"}, {fr:"ça va bien", e:"😀"}, {fr:"ça va mal", e:"😞"},
-    {fr:"comme ci, comme ça", e:"😐"}, {fr:"bonne nuit", e:"🌙"} ] },
+    {fr:"comme ci, comme ça", e:"😐"}, {fr:"bonne nuit", e:"🌙"},
+    {fr:"bonsoir", e:"🌆"}, {fr:"s'il te plaît", e:"🤲"}, {fr:"de rien", e:"😊"}, {fr:"excuse-moi", e:"🙇"},
+    {fr:"à demain", e:"📅"}, {fr:"à bientôt", e:"🔜"}, {fr:"bienvenue", e:"🤗"}, {fr:"enchanté", f:"enchantée", e:"🤝"} ] },
   { id: "couleurs", name: "Les couleurs", words: Object.keys(COLORS).map(k => ({fr:k, f:FEM_COL[k], color:COLORS[k]})) },
-  { id: "nombres", name: "Les nombres", words: NUMS.map((w, i) => (i === 1 ? {fr:w, f:"une", num:i} : {fr:w, num:i})) },
+  { id: "nombres", name: "Les nombres", words: NUMS.map((w, i) => (i % 10 === 1 && i !== 11 ? {fr:w, f:w.replace(/un$/, "une"), num:i} : {fr:w, num:i})) },
   { id: "classe", name: "La salle de classe", words: [
     {fr:"le crayon", e:"✏️"}, {fr:"le stylo", e:"🖊️"}, {fr:"le livre", e:"📕"}, {fr:"le cahier", e:"📓"},
     {fr:"la règle", e:"📏"}, {fr:"les ciseaux", e:"✂️"}, {fr:"le sac à dos", e:"🎒"}, {fr:"la chaise", e:"🪑"},
-    {fr:"l'ordinateur", e:"💻"}, {fr:"l'horloge", e:"🕒"} ] },
+    {fr:"l'ordinateur", e:"💻"}, {fr:"l'horloge", e:"🕒"},
+    {fr:"le crayon de cire", e:"🖍️"}, {fr:"la feuille de papier", e:"📄"}, {fr:"le dossier", e:"📁"}, {fr:"le trombone", e:"📎"},
+    {fr:"la punaise", e:"📌"}, {fr:"le globe terrestre", e:"🌍"}, {fr:"la porte", e:"🚪"}, {fr:"la fenêtre", e:"🪟"},
+    {fr:"la poubelle", e:"🗑️"}, {fr:"le calendrier", e:"📆"} ] },
   { id: "animaux", name: "Les animaux", words: [
     {fr:"le chat", e:"🐱"}, {fr:"le chien", e:"🐶"}, {fr:"l'oiseau", e:"🐦"}, {fr:"le poisson", e:"🐟"},
     {fr:"le lapin", f:"la lapine", e:"🐰"}, {fr:"le taureau", f:"la vache", e:"🐂", ef:"🐮"}, {fr:"le cheval", f:"la jument", e:"🐴"}, {fr:"le cochon", f:"la truie", e:"🐷"},
-    {fr:"l'ours", f:"l'ourse", e:"🐻"}, {fr:"le castor", e:"🦫"}, {fr:"la souris", e:"🐭"}, {fr:"la grenouille", e:"🐸"} ] },
+    {fr:"l'ours", f:"l'ourse", e:"🐻"}, {fr:"le castor", e:"🦫"}, {fr:"la souris", e:"🐭"}, {fr:"la grenouille", e:"🐸"},
+    {fr:"le canard", e:"🦆"}, {fr:"le mouton", e:"🐑"}, {fr:"la tortue", e:"🐢"}, {fr:"le singe", e:"🐒"},
+    {fr:"l'éléphant", e:"🐘"}, {fr:"le lion", f:"la lionne", e:"🦁"}, {fr:"le tigre", e:"🐯"}, {fr:"la girafe", e:"🦒"},
+    {fr:"le serpent", e:"🐍"}, {fr:"le renard", e:"🦊"}, {fr:"l'écureuil", e:"🐿️"}, {fr:"le coq", f:"la poule", e:"🐓", ef:"🐔"} ] },
   { id: "famille", name: "La famille", words: [
     {fr:"le père", f:"la mère", e:"👨", ef:"👩"}, {fr:"le frère", f:"la sœur", e:"👦", ef:"👧"},
     {fr:"le grand-père", f:"la grand-mère", e:"👴", ef:"👵"}, {fr:"l'oncle", f:"la tante", e:"🧔", ef:"👩‍🦰"},
     {fr:"le cousin", f:"la cousine", e:"🧒", ef:"👱‍♀️"},
-    {fr:"le bébé", e:"👶"} ] },
+    {fr:"le bébé", e:"👶"},
+    {fr:"les parents", e:"👫"}, {fr:"la famille", e:"👪"}, {fr:"le beau-père", f:"la belle-mère", e:"👨‍🦱", ef:"👩‍🦱"},
+    {fr:"l'animal de compagnie", e:"🐕"} ] },
   { id: "nourriture", name: "La nourriture", words: [
     {fr:"la pomme", e:"🍎"}, {fr:"la banane", e:"🍌"}, {fr:"le pain", e:"🍞"}, {fr:"le fromage", e:"🧀"},
     {fr:"le lait", e:"🥛"}, {fr:"la pizza", e:"🍕"}, {fr:"la carotte", e:"🥕"}, {fr:"le gâteau", e:"🎂"},
-    {fr:"l'œuf", e:"🥚"}, {fr:"la soupe", e:"🍲"}, {fr:"les fraises", e:"🍓"}, {fr:"le jus", e:"🧃"} ] },
+    {fr:"l'œuf", e:"🥚"}, {fr:"la soupe", e:"🍲"}, {fr:"les fraises", e:"🍓"}, {fr:"le jus", e:"🧃"},
+    {fr:"l'orange", e:"🍊"}, {fr:"les raisins", e:"🍇"}, {fr:"le poulet", e:"🍗"}, {fr:"le riz", e:"🍚"},
+    {fr:"les pâtes", e:"🍝"}, {fr:"le sandwich", e:"🥪"}, {fr:"les céréales", e:"🥣"}, {fr:"la crème glacée", e:"🍦"},
+    {fr:"le maïs", e:"🌽"}, {fr:"la salade", e:"🥗"}, {fr:"le brocoli", e:"🥦"}, {fr:"la tomate", e:"🍅"} ] },
   { id: "vetements", name: "Les vêtements", words: [
     {fr:"le chandail", e:"👕"}, {fr:"le pantalon", e:"👖"}, {fr:"la robe", e:"👗"}, {fr:"la casquette", e:"🧢"},
     {fr:"les bottes", e:"🥾"}, {fr:"le manteau", e:"🧥"}, {fr:"les mitaines", e:"🧤"}, {fr:"le foulard", e:"🧣"},
-    {fr:"les bas", e:"🧦"}, {fr:"les souliers", e:"👟"} ] },
+    {fr:"les bas", e:"🧦"}, {fr:"les souliers", e:"👟"},
+    {fr:"le short", e:"🩳"}, {fr:"la chemise", e:"👔"}, {fr:"le chapeau", e:"👒"}, {fr:"les lunettes", e:"👓"},
+    {fr:"les lunettes de soleil", e:"🕶️"}, {fr:"le maillot de bain", e:"🩱"}, {fr:"les sandales", e:"🩴"} ] },
   { id: "corps", name: "Le corps", words: [
     {fr:"les yeux", e:"👀"}, {fr:"le nez", e:"👃"}, {fr:"la bouche", e:"👄"}, {fr:"l'oreille", e:"👂"},
-    {fr:"la main", e:"✋"}, {fr:"le pied", e:"🦶"}, {fr:"le bras", e:"💪"}, {fr:"la jambe", e:"🦵"}, {fr:"les dents", e:"🦷"} ] },
+    {fr:"la main", e:"✋"}, {fr:"le pied", e:"🦶"}, {fr:"le bras", e:"💪"}, {fr:"la jambe", e:"🦵"}, {fr:"les dents", e:"🦷"},
+    {fr:"la tête", e:"👤"}, {fr:"les cheveux", e:"💇"}, {fr:"la langue", e:"👅"}, {fr:"le doigt", e:"👆"},
+    {fr:"le pouce", e:"👍"}, {fr:"le cœur", e:"🫀"}, {fr:"le cerveau", e:"🧠"}, {fr:"les os", e:"🦴"} ] },
   { id: "meteo", name: "La météo", words: [
     {fr:"il fait soleil", e:"☀️"}, {fr:"il pleut", e:"🌧️"}, {fr:"il neige", e:"❄️"}, {fr:"il fait du vent", e:"💨"},
-    {fr:"il fait chaud", e:"🥵"}, {fr:"il fait froid", e:"🥶"}, {fr:"il y a des nuages", e:"☁️"}, {fr:"il y a un orage", e:"⛈️"} ] },
+    {fr:"il fait chaud", e:"🥵"}, {fr:"il fait froid", e:"🥶"}, {fr:"il y a des nuages", e:"☁️"}, {fr:"il y a un orage", e:"⛈️"},
+    {fr:"il fait beau", e:"😎"}, {fr:"il y a un arc-en-ciel", e:"🌈"}, {fr:"il y a du brouillard", e:"🌫️"}, {fr:"il y a une tornade", e:"🌪️"},
+    {fr:"il fait humide", e:"💦"}, {fr:"il fait frais", e:"🍂"} ] },
   { id: "jours", name: "Les jours", words: DAYS.map((d, i) => ({fr:d, day:i})) },
   { id: "besoins", name: "J'ai besoin de…", words: [
     {fr:"les toilettes", s:"d'aller aux toilettes", e:"🚻"}, {fr:"l'eau", s:"d'eau", e:"💧"}, {fr:"l'aide", s:"d'aide", e:"🙋"},
     {fr:"une pause", s:"d'une pause", e:"⏸️"}, {fr:"un crayon", s:"d'un crayon", e:"✏️"}, {fr:"un mouchoir", s:"d'un mouchoir", e:"🤧"},
-    {fr:"bouger", s:"de bouger", e:"🏃"}, {fr:"une collation", s:"d'une collation", e:"🥪"} ] },
+    {fr:"bouger", s:"de bouger", e:"🏃"}, {fr:"une collation", s:"d'une collation", e:"🥪"},
+    {fr:"un pansement", s:"d'un pansement", e:"🩹"}, {fr:"l'air frais", s:"d'air frais", e:"🍃"}, {fr:"le calme", s:"de calme", e:"🧘"},
+    {fr:"un livre", s:"d'un livre", e:"📗"}, {fr:"le bureau", s:"d'aller au bureau", e:"🏢"}, {fr:"manger", s:"de manger", e:"🍽️"} ] },
   { id: "emotions", name: "Les émotions", words: [
     {fr:"content", f:"contente", e:"😀"}, {fr:"triste", e:"😢"}, {fr:"fâché", f:"fâchée", e:"😠"}, {fr:"fatigué", f:"fatiguée", e:"😴"},
-    {fr:"calme", e:"😌"}, {fr:"nerveux", f:"nerveuse", e:"😬"}, {fr:"surpris", f:"surprise", e:"😮"}, {fr:"malade", e:"🤒"} ] },
+    {fr:"calme", e:"😌"}, {fr:"nerveux", f:"nerveuse", e:"😬"}, {fr:"surpris", f:"surprise", e:"😮"}, {fr:"malade", e:"🤒"},
+    {fr:"heureux", f:"heureuse", e:"😊"}, {fr:"excité", f:"excitée", e:"🤩"}, {fr:"timide", e:"😳"}, {fr:"inquiet", f:"inquiète", e:"😟"},
+    {fr:"confus", f:"confuse", e:"😕"}, {fr:"effrayé", f:"effrayée", e:"😨"}, {fr:"fier", f:"fière", e:"🏆"} ] },
   { id: "consignes", name: "Les consignes", words: [
     {fr:"écoute", e:"👂"}, {fr:"regarde", e:"👀"}, {fr:"assieds-toi", e:"🪑"}, {fr:"lève-toi", e:"🧍"},
     {fr:"lève la main", e:"✋"}, {fr:"range tes affaires", e:"🧺"}, {fr:"aligne-toi", e:"🚶"}, {fr:"chut !", e:"🤫"},
-    {fr:"lis", e:"📖"}, {fr:"écris", e:"✍️"} ] },
+    {fr:"lis", e:"📖"}, {fr:"écris", e:"✍️"},
+    {fr:"dessine", e:"🖌️"}, {fr:"colorie", e:"🎨"}, {fr:"répète", e:"🔁"}, {fr:"parle", e:"🗣️"},
+    {fr:"attends", e:"⏳"}, {fr:"arrête", e:"🛑"}, {fr:"lave-toi les mains", e:"🧼"}, {fr:"ferme la porte", e:"🚪"} ] },
   { id: "ecole", name: "L'école", words: [
     {fr:"la classe", e:"🏫"}, {fr:"le gymnase", e:"🏀"}, {fr:"la bibliothèque", e:"📚"}, {fr:"le bureau", e:"🗂️"},
     {fr:"la cour", e:"🛝"}, {fr:"l'autobus", e:"🚌"}, {fr:"l'enseignant", f:"l'enseignante", e:"🧑‍🏫"},
-    {fr:"l'ami", f:"l'amie", e:"🧑‍🤝‍🧑"}, {fr:"la récréation", e:"⚽"} ] },
+    {fr:"l'ami", f:"l'amie", e:"🧑‍🤝‍🧑"}, {fr:"la récréation", e:"⚽"},
+    {fr:"la cafétéria", e:"🍱"}, {fr:"le directeur", f:"la directrice", e:"👨‍💼", ef:"👩‍💼"}, {fr:"le concierge", f:"la concierge", e:"🧽"},
+    {fr:"le casier", e:"🔒"}, {fr:"les mathématiques", e:"➗"}, {fr:"les sciences", e:"🔬"}, {fr:"la musique", e:"🎵"}, {fr:"les arts", e:"🖼️"} ] },
   { id: "routine", name: "La routine du matin", words: [
     {fr:"Quelle est la date ?", e:"📅"}, {fr:"Quel temps fait-il ?", e:"🌤️"}, {fr:"Comment ça va ?", e:"🙂"},
-    {fr:"présent", f:"présente", e:"🙋"}, {fr:"Je m'appelle…", e:"📛"}, {fr:"Bonne journée !", e:"🌞"} ] },
+    {fr:"présent", f:"présente", e:"🙋"}, {fr:"Je m'appelle…", e:"📛"}, {fr:"Bonne journée !", e:"🌞"},
+    {fr:"Quel jour sommes-nous ?", e:"🗓️"}, {fr:"Hier, c'était…", e:"⏪"}, {fr:"Demain, ce sera…", e:"⏩"},
+    {fr:"absent", f:"absente", e:"🚫"}, {fr:"Bonjour, la classe !", e:"🌅"}, {fr:"Comment t'appelles-tu ?", e:"❓"} ] },
   { id: "halloween", name: "L'Halloween", words: [
     {fr:"la citrouille", e:"🎃"}, {fr:"le fantôme", e:"👻"}, {fr:"le sorcier", f:"la sorcière", e:"🧙‍♂️", ef:"🧙‍♀️"}, {fr:"la chauve-souris", e:"🦇"},
-    {fr:"l'araignée", e:"🕷️"}, {fr:"les bonbons", e:"🍬"}, {fr:"le costume", e:"🎭"}, {fr:"la lune", e:"🌕"}, {fr:"le squelette", e:"💀"} ] },
+    {fr:"l'araignée", e:"🕷️"}, {fr:"les bonbons", e:"🍬"}, {fr:"le costume", e:"🎭"}, {fr:"la lune", e:"🌕"}, {fr:"le squelette", e:"💀"},
+    {fr:"le chat noir", e:"🐈‍⬛"}, {fr:"le vampire", f:"la vampire", e:"🧛‍♂️", ef:"🧛‍♀️"}, {fr:"le zombie", e:"🧟"}, {fr:"la toile d'araignée", e:"🕸️"},
+    {fr:"le balai", e:"🧹"}, {fr:"le hibou", e:"🦉"}, {fr:"la maison hantée", e:"🏚️"}, {fr:"le loup-garou", e:"🐺"} ] },
   { id: "sports", name: "Les sports", words: [
     {fr:"le soccer", s:"jouer au soccer", e:"⚽"}, {fr:"le hockey", s:"jouer au hockey", e:"🏒"}, {fr:"le basketball", s:"jouer au basketball", e:"🏀"},
     {fr:"la natation", s:"faire de la natation", e:"🏊", ef:"🏊‍♀️"}, {fr:"la danse", s:"faire de la danse", e:"🕺", ef:"💃"},
@@ -566,14 +598,19 @@ const THEMES = [
     {fr:"le ballet", s:"faire du ballet", e:"🩰"}, {fr:"le karaté", s:"faire du karaté", e:"🥋"}, {fr:"le ski alpin", s:"faire du ski alpin", e:"⛷️"},
     {fr:"le ski de fond", s:"faire du ski de fond", e:"🎿"}, {fr:"le kayak", s:"faire du kayak", e:"🛶"}, {fr:"le patinage", s:"faire du patinage", e:"⛸️"},
     {fr:"la raquette", s:"faire de la raquette", svg:"snowshoe"},
-    {fr:"le cheerleading", s:"être meneur de claque", sf:"être meneuse de claque", e:"📣"} ] },
+    {fr:"le cheerleading", s:"être meneur de claque", sf:"être meneuse de claque", e:"📣"},
+    {fr:"le baseball", s:"jouer au baseball", e:"⚾"}, {fr:"le volleyball", s:"jouer au volleyball", e:"🏐"}, {fr:"le tennis", s:"jouer au tennis", e:"🎾"},
+    {fr:"le football", s:"jouer au football", e:"🏈"}, {fr:"le vélo", s:"faire du vélo", e:"🚴", ef:"🚴‍♀️"}, {fr:"la planche à roulettes", s:"faire de la planche à roulettes", e:"🛹"} ] },
   { id: "souvenir", name: "Le jour du Souvenir", words: [
     {fr:"le coquelicot", svg:"poppy"}, {fr:"le soldat", e:"🪖"}, {fr:"l'ancien combattant", f:"l'ancienne combattante", e:"🎖️"}, {fr:"le monument", svg:"monument"},
     {fr:"la couronne", svg:"wreath"}, {fr:"le drapeau", svg:"flag"}, {fr:"la colombe", e:"🕊️"}, {fr:"la paix", e:"☮️"},
-    {fr:"le silence", e:"🤫"}, {fr:"se souvenir", e:"💭"} ] },
+    {fr:"le silence", e:"🤫"}, {fr:"se souvenir", e:"💭"},
+    {fr:"la trompette", e:"🎺"}, {fr:"le 11 novembre", e:"🗓️"}, {fr:"l'infirmier", f:"l'infirmière", e:"🧑‍⚕️"} ] },
   { id: "hiver", name: "L'hiver", words: [
     {fr:"la neige", e:"🌨️"}, {fr:"le bonhomme de neige", e:"⛄"}, {fr:"le traîneau", e:"🛷"}, {fr:"les patins", e:"⛸️"},
-    {fr:"la glace", e:"🧊"}, {fr:"le chocolat chaud", e:"☕"}, {fr:"le ski", e:"🎿"}, {fr:"le pingouin", e:"🐧"} ] },
+    {fr:"la glace", e:"🧊"}, {fr:"le chocolat chaud", e:"☕"}, {fr:"le ski", e:"🎿"}, {fr:"le pingouin", e:"🐧"},
+    {fr:"le flocon de neige", e:"❄️"}, {fr:"les mitaines", e:"🧤"}, {fr:"le foulard", e:"🧣"}, {fr:"le sapin", e:"🌲"},
+    {fr:"la planche à neige", e:"🏂"}, {fr:"la montagne", e:"🏔️"} ] },
   { id: "bingohiver", name: "Bingo de l'hiver", words: [
     {fr:"la neige", img:"bingo-hiver/la-neige.jpg"}, {fr:"le froid", img:"bingo-hiver/le-froid.jpg"}, {fr:"le chocolat chaud", img:"bingo-hiver/le-chocolat-chaud.jpg"}, {fr:"un ange de neige", img:"bingo-hiver/un-ange-de-neige.jpg"},
     {fr:"une boule de neige", img:"bingo-hiver/une-boule-de-neige.jpg"}, {fr:"le ski", img:"bingo-hiver/le-ski.jpg"}, {fr:"un flocon de neige", img:"bingo-hiver/un-flocon-de-neige.jpg"}, {fr:"la musique", img:"bingo-hiver/la-musique.jpg"},
@@ -583,10 +620,14 @@ const THEMES = [
     {fr:"des bottes", img:"bingo-hiver/des-bottes.jpg"}, {fr:"une pelle", img:"bingo-hiver/une-pelle.jpg"}, {fr:"une tempête de neige", img:"bingo-hiver/une-tempete-de-neige.jpg"}, {fr:"l'hiver", img:"bingo-hiver/l-hiver.jpg"} ] },
   { id: "noel", name: "Noël", words: [
     {fr:"le père Noël", f:"la mère Noël", e:"🎅", ef:"🤶"}, {fr:"le cadeau", e:"🎁"}, {fr:"le sapin", e:"🎄"}, {fr:"l'étoile", e:"⭐"},
-    {fr:"la cloche", e:"🔔"}, {fr:"le renne", e:"🦌"}, {fr:"la chandelle", e:"🕯️"}, {fr:"le biscuit", e:"🍪"} ] },
+    {fr:"la cloche", e:"🔔"}, {fr:"le renne", e:"🦌"}, {fr:"la chandelle", e:"🕯️"}, {fr:"le biscuit", e:"🍪"},
+    {fr:"le lutin", f:"la lutine", e:"🧝‍♂️", ef:"🧝‍♀️"}, {fr:"le ruban", e:"🎀"}, {fr:"la carte de vœux", e:"💌"}, {fr:"les lumières", e:"💡"},
+    {fr:"le bas de Noël", e:"🧦"}, {fr:"le traîneau", e:"🛷"} ] },
   { id: "canada", name: "Le Canada", words: [
     {fr:"le hockey", e:"🏒"}, {fr:"la feuille d'érable", e:"🍁"}, {fr:"le sirop d'érable", e:"🥞"}, {fr:"le castor", e:"🦫"},
-    {fr:"l'orignal", e:"🫎"}, {fr:"le canot", e:"🛶"}, {fr:"la poutine", e:"🍟"}, {fr:"l'ours polaire", e:"🐻‍❄️"}, {fr:"le lac", e:"🏞️"} ] }
+    {fr:"l'orignal", e:"🫎"}, {fr:"le canot", e:"🛶"}, {fr:"la poutine", e:"🍟"}, {fr:"l'ours polaire", e:"🐻‍❄️"}, {fr:"le lac", e:"🏞️"},
+    {fr:"le drapeau", svg:"flag"}, {fr:"la crosse", e:"🥍"}, {fr:"la forêt", e:"🌳"}, {fr:"les chutes du Niagara", e:"🌊"},
+    {fr:"la cabane à sucre", e:"🛖"}, {fr:"les bleuets", e:"🫐"} ] }
 ];
 
 /* ------------------------------------------------------------------ state + storage */
