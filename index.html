@@ -364,6 +364,33 @@ canvas#trace { display: block; width: 100%; touch-action: none; cursor: crosshai
 .pointer { position: absolute; left: 50%; top: -14px; transform: translateX(-50%); width: 0; height: 0; border-left: 16px solid transparent; border-right: 16px solid transparent; border-top: 30px solid var(--accent); z-index: 2; }
 .hub { position: absolute; left: 50%; top: 50%; width: 15%; height: 15%; transform: translate(-50%,-50%); border-radius: 50%; background: var(--ink); }
 .tland { display: grid; justify-items: center; gap: 8px; }
+/* roue du bingo: fast wheel, stop to call the next word */
+.svgpic img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 12%; }
+.rb { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+@media (max-width: 820px) { .rb { grid-template-columns: minmax(0, 1fr); } }
+.rb-stage { position: relative; width: min(100%, 72vh, 560px); aspect-ratio: 1; margin: auto; }
+.rb-stage canvas { display: block; width: 100%; height: 100%; border-radius: 50%; cursor: pointer; touch-action: manipulation; }
+.rb-pointer { position: absolute; left: 50%; top: -4px; transform: translateX(-50%); width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 40px solid var(--accent); z-index: 1; filter: drop-shadow(0 3px 2px rgba(0,0,0,.25)); }
+.rb-hub { position: absolute; inset: 40%; border-radius: 50%; background: var(--card); border: 5px solid var(--accent); display: grid; place-items: center; font: 800 clamp(13px, 2.4vw, 20px)/1 var(--font-display); color: var(--ink); cursor: pointer; user-select: none; box-shadow: var(--shadow); }
+.rb-side { display: grid; gap: 14px; }
+.rb-card { background: var(--card); border: 2px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; min-height: 150px; box-shadow: var(--shadow); }
+.rb-card .p { font-size: clamp(84px, 11vw, 130px); line-height: 1; display: grid; place-items: center; min-width: 1em; }
+.rb-card .p .swatch { width: 1em; height: 1em; } .rb-card .p .week { font-size: 22px; }
+.rb-card .n { margin: 0; color: var(--muted); font-weight: 700; }
+.rb-card .word { margin: 2px 0 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.05; }
+.rb-card .word.hide { filter: blur(12px); cursor: pointer; }
+.rb-card .empty { grid-column: 1 / -1; margin: 0; color: var(--muted); font-weight: 700; text-align: center; }
+.rb-go { width: 100%; min-height: 64px; font-size: 1.5rem; }
+.rb-opts { display: flex; flex-wrap: wrap; gap: 4px 16px; font-weight: 700; }
+.rb-opts label { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+.rb-opts input { width: 22px; height: 22px; accent-color: var(--accent); }
+.rb-called h2 { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 8px; display: flex; justify-content: space-between; }
+.rb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 6px; }
+.rb-grid button { position: relative; aspect-ratio: 1; border-radius: 10px; border: 2px solid var(--line); background: var(--card); font-size: 32px; display: grid; place-items: center; padding: 4px; cursor: pointer; color: var(--ink); }
+.rb-grid button.cur { border-color: var(--accent); }
+.rb-grid button b { position: absolute; left: 2px; top: 2px; font: 700 11px/1 var(--font-body); background: var(--accent); color: #fff; border-radius: 5px; padding: 2px 4px; }
+.rb-grid .swatch { width: 30px; height: 30px; } .rb-grid .numeral { font-size: 24px; } .rb-grid .week { font-size: 9px; }
+.rb-grid i { aspect-ratio: 1; border-radius: 10px; border: 2px dashed var(--line); }
 .tland .say { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; margin: 0; }
 .tword { font-size: 2rem; }
 
@@ -547,6 +574,13 @@ const THEMES = [
   { id: "hiver", name: "L'hiver", words: [
     {fr:"la neige", e:"🌨️"}, {fr:"le bonhomme de neige", e:"⛄"}, {fr:"le traîneau", e:"🛷"}, {fr:"les patins", e:"⛸️"},
     {fr:"la glace", e:"🧊"}, {fr:"le chocolat chaud", e:"☕"}, {fr:"le ski", e:"🎿"}, {fr:"le pingouin", e:"🐧"} ] },
+  { id: "bingohiver", name: "Bingo de l'hiver", words: [
+    {fr:"la neige", img:"bingo-hiver/la-neige.jpg"}, {fr:"le froid", img:"bingo-hiver/le-froid.jpg"}, {fr:"le chocolat chaud", img:"bingo-hiver/le-chocolat-chaud.jpg"}, {fr:"un ange de neige", img:"bingo-hiver/un-ange-de-neige.jpg"},
+    {fr:"une boule de neige", img:"bingo-hiver/une-boule-de-neige.jpg"}, {fr:"le ski", img:"bingo-hiver/le-ski.jpg"}, {fr:"un flocon de neige", img:"bingo-hiver/un-flocon-de-neige.jpg"}, {fr:"la musique", img:"bingo-hiver/la-musique.jpg"},
+    {fr:"la famille", img:"bingo-hiver/la-famille.jpg"}, {fr:"la glace", img:"bingo-hiver/la-glace.jpg"}, {fr:"la cheminée", img:"bingo-hiver/la-cheminee.jpg"}, {fr:"le hockey", img:"bingo-hiver/le-hockey.jpg"},
+    {fr:"le patinage", img:"bingo-hiver/le-patinage.jpg"}, {fr:"la patinoire", img:"bingo-hiver/la-patinoire.jpg"}, {fr:"les vacances", img:"bingo-hiver/les-vacances.jpg"}, {fr:"le Nouvel An", img:"bingo-hiver/le-nouvel-an.jpg"},
+    {fr:"les films", img:"bingo-hiver/les-films.jpg"}, {fr:"un manteau", img:"bingo-hiver/un-manteau.jpg"}, {fr:"des gants", img:"bingo-hiver/des-gants.jpg"}, {fr:"un bonnet", img:"bingo-hiver/un-bonnet.jpg"},
+    {fr:"des bottes", img:"bingo-hiver/des-bottes.jpg"}, {fr:"une pelle", img:"bingo-hiver/une-pelle.jpg"}, {fr:"une tempête de neige", img:"bingo-hiver/une-tempete-de-neige.jpg"}, {fr:"l'hiver", img:"bingo-hiver/l-hiver.jpg"} ] },
   { id: "noel", name: "Noël", words: [
     {fr:"le père Noël", f:"la mère Noël", e:"🎅", ef:"🤶"}, {fr:"le cadeau", e:"🎁"}, {fr:"le sapin", e:"🎄"}, {fr:"l'étoile", e:"⭐"},
     {fr:"la cloche", e:"🔔"}, {fr:"le renne", e:"🦌"}, {fr:"la chandelle", e:"🕯️"}, {fr:"le biscuit", e:"🍪"} ] },
@@ -631,6 +665,7 @@ const SVGS = {
   flag: '<svg viewBox="0 0 100 100"><rect x="2" y="25" width="96" height="50" fill="#fff" stroke="#1F2A44" stroke-width="2.5"/><rect x="2" y="25" width="24" height="50" fill="#D7263D"/><rect x="74" y="25" width="24" height="50" fill="#D7263D"/><polygon points="50,29 53,36 56,34 55,46 60,40 62,43 67,42 65,50 68,51 58,59 59,63 51,62 51,72 49,72 49,62 41,63 42,59 32,51 35,50 33,42 38,43 40,40 45,46 44,34 47,36" fill="#D7263D"/><rect x="2" y="25" width="96" height="50" fill="none" stroke="#1F2A44" stroke-width="2.5"/></svg>'
 };
 function pic(w) {
+  if (w.img) return '<span class="emoji svgpic" aria-hidden="true"><img src="img/' + w.img + '" alt="" loading="lazy"></span>';
   if (w.svg) return '<span class="emoji svgpic" aria-hidden="true">' + SVGS[w.svg] + "</span>";
   if (w.color) return '<span class="swatch" style="--sw:' + w.color + '" aria-hidden="true"></span>';
   if (w.num !== undefined) return '<span class="numeral" aria-hidden="true">' + w.num + "</span>";
@@ -659,6 +694,7 @@ const IC = {
   vraifaux: '<path d="M4 20 L10 27 L19 12" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 13 L35 27 M35 13 L24 27" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
   dessine: '<path d="M6 34 Q12 22 18 30 T32 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M22 20 L33 5 L37 8 L26 23 L21 25 Z" fill="currentColor"/><path d="M5 7 Q9 3 13 7 M8 12 Q12 8 16 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
   bingo: '<rect x="3" y="3" width="34" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14.3 3 V37 M25.7 3 V37 M3 14.3 H37 M3 25.7 H37" stroke="currentColor" stroke-width="2"/><circle cx="8.7" cy="8.7" r="3.3" fill="currentColor"/><circle cx="20" cy="20" r="3.3" fill="currentColor"/><circle cx="31.3" cy="31.3" r="3.3" fill="currentColor"/>',
+  roue: '<circle cx="20" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 7 V37 M5 22 H35 M9.4 11.4 L30.6 32.6 M30.6 11.4 L9.4 32.6" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="22" r="5" fill="currentColor"/><path d="M14 1 L26 1 L20 9 Z" fill="currentColor"/>',
   tourne: '<circle cx="20" cy="22" r="15" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 22 L20 7 M20 22 L33 29.5 M20 22 L7 29.5" stroke="currentColor" stroke-width="2.5"/><path d="M14 1 L26 1 L20 9 Z" fill="currentColor"/>',
   des: '<rect x="5" y="5" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="13" cy="13" r="3" fill="currentColor"/><circle cx="20" cy="20" r="3" fill="currentColor"/><circle cx="27" cy="27" r="3" fill="currentColor"/>',
   magasin: '<path d="M5 15 L35 15 L31 35 L9 35 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M12 15 L18 5 M28 15 L22 5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M14 21 L15 30 M20 21 L20 30 M26 21 L25 30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>',
@@ -693,13 +729,15 @@ const ACTS = [
   {id:"magasin", st:"parler", t:"Au magasin", d:"Demande des articles. « Je voudrais… »", uses:"jeu de rôle", bg:"", fg:"#0F6F80"},
   {id:"histoires", st:"lire", t:"Mini-histoires", d:"Lis une petite histoire avec la voix.", uses:"lecture", bg:"", fg:"#9A6B00"},
   {id:"cherche", st:"lire", t:"Cherche le mot", d:"Trouve les mots cachés. Une nouvelle grille à chaque fois !", uses:"thème", bg:"", fg:"#C2410C"},
-  {id:"pendu", st:"ecrire", t:"Devine le mot", d:"Trouve les lettres avant que la fleur perde ses pétales.", uses:"thème", bg:"", fg:"#6A2BC2"}
+  {id:"pendu", st:"ecrire", t:"Devine le mot", d:"Trouve les lettres avant que la fleur perde ses pétales.", uses:"thème", bg:"", fg:"#6A2BC2"},
+  {id:"roue", st:"jeux", t:"La roue du bingo", d:"La roue tourne vite. Arrête-la pour appeler le prochain mot !", uses:"thème · toute la classe", bg:"", fg:"#C8102E"}
 ];
 const STRANDS = [
   {id:"ecouter", t:"J'écoute", en:"Listening", e:"👂"},
   {id:"parler", t:"Je parle", en:"Speaking", e:"🗣️"},
   {id:"lire", t:"Je lis", en:"Reading", e:"📖"},
-  {id:"ecrire", t:"J'écris", en:"Writing", e:"✏️"}
+  {id:"ecrire", t:"J'écris", en:"Writing", e:"✏️"},
+  {id:"jeux", t:"On joue !", en:"Class games", e:"🎡"}
 ];
 
 /* ------------------------------------------------------------------ chrome: theme chips + settings */
@@ -1796,7 +1834,148 @@ function histoires() {
   draw();
 }
 
-const VIEWS = { ecoute, lis, trouve, trace, colorie, trie, points, associe, memoire, phrase, jacques, manque, lettre, enregistre, pendu, cherche, vraifaux, dessine, bingo, tourne, des, magasin, histoires };
+/* --- 24. La roue du bingo -------------------------------------------------- */
+// The teacher's caller: the wheel spins fast with every word of the theme; Stop lands on the next word to call.
+const RB_BG = ["#FFF4D6", "#E4F1FF", "#FFE6EC", "#E5F7E8", "#EFE6FF", "#FFEBD9"];
+const RB_PEG = ["#C8102E", "#F2B705", "#0F7C7A", "#2B5FD9"];
+function roue() {
+  const act = shell("roue", "Projette la roue. Elle tourne très vite. Appuie sur Arrête (ou la barre d'espace) : la roue choisit le prochain mot à appeler. Les élèves cherchent l'image sur leur carte de bingo.");
+  const all = theme().words, key = "roue-" + S.theme;
+  let called = store.get(key, []).filter(k => k >= 0 && k < all.length), cur = called.length ? called[called.length - 1] : -1;
+  const opt = Object.assign({remove: true, word: true, sound: true}, store.get("roue-opt", {}));
+  act.innerHTML =
+    '<div class="rb"><div class="rb-stage"><div class="rb-pointer" aria-hidden="true"></div><canvas id="rbc" width="900" height="900" aria-label="Roue des mots"></canvas><div class="rb-hub" id="hub" role="button" tabindex="-1">STOP</div></div>' +
+    '<div class="rb-side"><div class="rb-card" id="card"></div>' +
+    '<button class="btn main rb-go" id="go">✋ Arrête !</button>' +
+    '<div class="btns"><button class="btn" id="rsay">🔊 Réécoute</button><button class="btn" id="undo">↩ Annule</button><button class="btn" id="reset">🔁 Nouvelle partie</button></div>' +
+    '<div class="rb-opts">' + [["remove", "Retirer les mots tirés"], ["word", "Montrer le mot"], ["sound", "Son de la roue"]].map(([k, l]) =>
+      '<label><input type="checkbox" data-o="' + k + '"' + (opt[k] ? " checked" : "") + "> " + l + "</label>").join("") + "</div>" +
+    '<div class="rb-called"><h2><span>Mots tirés</span><span id="cnt"></span></h2><div class="rb-grid" id="grid"></div></div></div></div>';
+  const cv = $("#rbc", act), ctx = cv.getContext("2d"), SZ = cv.width, R = SZ / 2;
+  const face = document.createElement("canvas"); face.width = face.height = SZ;
+  const imgs = {};
+  all.forEach(w => { if (w.img || w.svg) { const im = new Image(); im.onload = () => { if (state !== "stopping") build(); }; im.src = w.img ? "img/" + w.img : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(SVGS[w.svg].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); imgs[all.indexOf(w)] = im; } });
+  const calm = () => S.calm || matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let slices = [], rot = Math.random() * 6.28, state = "spin", stop = null, last = performance.now(), lastK = -1, ac = null;
+  const save = () => { store.set(key, called); store.set("roue-opt", opt); };
+  function paint(f, k, size) {           // one word's picture, centred at 0,0
+    const w = all[k];
+    if (imgs[k]) { if (imgs[k].complete && imgs[k].naturalWidth) { const h = size * (imgs[k].naturalHeight / imgs[k].naturalWidth); f.save(); f.beginPath(); f.roundRect(-size / 2, -h / 2, size, h, size * .12); f.clip(); f.drawImage(imgs[k], -size / 2, -h / 2, size, h); f.restore(); } return; }
+    if (w.color) { f.beginPath(); f.arc(0, 0, size * .4, 0, 7); f.fillStyle = w.color; f.fill(); f.lineWidth = 4; f.strokeStyle = "#1D2A3A"; f.stroke(); return; }
+    f.textAlign = "center"; f.textBaseline = "middle"; f.fillStyle = "#1D2A3A";
+    if (w.num !== undefined) { f.font = "800 " + size * .7 + "px 'Baloo 2', sans-serif"; f.fillText(w.num, 0, size * .05); return; }
+    if (w.day !== undefined) { f.font = "800 " + size * .3 + "px 'Baloo 2', sans-serif"; f.fillText(w.fr.slice(0, 3) + ".", 0, 0); return; }
+    f.font = size * .72 + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+    f.fillText((S.gender === "f" && w.ef) ? w.ef : w.e, 0, size * .04);
+  }
+  function build() {
+    slices = all.map((_, k) => k).filter(k => !(opt.remove && called.includes(k)));
+    const f = face.getContext("2d"), n = slices.length, s = 2 * Math.PI / Math.max(n, 1);
+    f.clearRect(0, 0, SZ, SZ); f.save(); f.translate(R, R);
+    f.beginPath(); f.arc(0, 0, R - 3, 0, 7); f.fillStyle = "#fff"; f.fill();
+    slices.forEach((k, j) => {
+      const a0 = -Math.PI / 2 + j * s;
+      f.beginPath(); f.moveTo(0, 0); f.arc(0, 0, R - 20, a0, a0 + s); f.closePath();
+      f.fillStyle = RB_BG[j % RB_BG.length]; f.fill(); f.lineWidth = 2.5; f.strokeStyle = "#D3DCE6"; f.stroke();
+      const r = R * .7, size = Math.min(2 * Math.PI * r / n * .86, R * .36);
+      f.save(); f.rotate(a0 + s / 2 + Math.PI / 2); f.translate(0, -r); paint(f, k, size); f.restore();
+    });
+    f.beginPath(); f.arc(0, 0, R - 11, 0, 7); f.lineWidth = 18; f.strokeStyle = "#1D2A3A"; f.stroke();
+    for (let j = 0; j < n; j++) { const a = -Math.PI / 2 + j * s; f.beginPath(); f.arc(Math.cos(a) * (R - 11), Math.sin(a) * (R - 11), 5.5, 0, 7); f.fillStyle = RB_PEG[j % RB_PEG.length]; f.fill(); }
+    if (!n) { f.fillStyle = "#1D2A3A"; f.textAlign = "center"; f.font = "800 52px 'Baloo 2', sans-serif"; f.fillText("Tous les mots", 0, -R * .55); f.fillText("sont tirés !", 0, -R * .55 + 60); }
+    f.restore(); draw();
+  }
+  const draw = () => { ctx.clearRect(0, 0, SZ, SZ); ctx.save(); ctx.translate(R, R); ctx.rotate(rot); ctx.drawImage(face, -R, -R); ctx.restore(); };
+  const idxAt = r => { const n = slices.length, s = 2 * Math.PI / n; let a = (-r) % (2 * Math.PI); if (a < 0) a += 2 * Math.PI; return Math.floor(a / s) % n; };
+  const speed = () => 2 * Math.PI * (calm() ? .45 : 1.7);   // revolutions per second
+  function beep(f, d, g) {
+    if (!opt.sound || !ac) return;
+    try { const o = ac.createOscillator(), v = ac.createGain(); o.type = "square"; o.frequency.value = f; v.gain.setValueAtTime(g, ac.currentTime); v.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + d); o.connect(v).connect(ac.destination); o.start(); o.stop(ac.currentTime + d + .01); } catch (e) {}
+  }
+  function frame(now) {
+    if (!act.isConnected) { document.removeEventListener("keydown", onKey); return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (state === "spin" && slices.length) rot += speed() * dt;
+    else if (state === "stopping") {
+      const t = Math.min((now - stop.t0) / 1000, stop.T);
+      rot = stop.r0 + stop.w * t - stop.w / (2 * stop.T) * t * t;
+      if (slices.length) { const k = idxAt(rot); if (k !== lastK) { lastK = k; beep(1400, .03, .05); } }
+      if (t >= stop.T) { rot = stop.target; state = "stopped"; land(); }
+    }
+    draw(); requestAnimationFrame(frame);
+  }
+  function press() {
+    if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+    if (ac && ac.state === "suspended") ac.resume();
+    if (state === "spin") halt(); else if (state === "stopped") spin();
+  }
+  function halt() {
+    if (!slices.length) return;
+    const n = slices.length, s = 2 * Math.PI / n, w = speed(), T0 = calm() ? 1 : 1.6 + Math.random() * .6;
+    const natural = rot + w * T0 / 2, k = idxAt(natural);
+    let target = -(k + .5) * s; target += 2 * Math.PI * Math.round((natural - target) / (2 * Math.PI));
+    if (target <= rot + .3) target += 2 * Math.PI;
+    stop = {r0: rot, w, t0: performance.now(), T: 2 * (target - rot) / w, target};
+    state = "stopping"; lastK = idxAt(rot); setGo("…", true); $("#hub", act).textContent = "";
+  }
+  function land() {
+    const k = slices[idxAt(rot)];
+    called.push(k); save(); show(k, true);
+    beep(880, .35, .1); setTimeout(() => beep(1320, .45, .1), 120);
+    setGo("🎡 Tourne !", false); $("#hub", act).textContent = "GO";
+  }
+  function spin() {
+    build(); rot = Math.random() * 6.28;
+    if (!slices.length) { state = "stopped"; draw(); setGo("Partie finie 🎉", true); $("#hub", act).textContent = "🎉"; return; }
+    state = "spin"; setGo("✋ Arrête !", false); $("#hub", act).textContent = "STOP";
+  }
+  function setGo(txt, dis) { const g = $("#go", act); g.textContent = txt; g.disabled = dis; }
+  function show(k, fresh) {
+    const c = $("#card", act);
+    if (k < 0) { c.innerHTML = '<p class="empty">La roue tourne… Arrête-la pour appeler le premier mot !</p>'; grid(); return; }
+    const w = all[k];
+    c.innerHTML = '<div class="p">' + pic(w) + '</div><div><p class="n">Mot n° ' + (called.lastIndexOf(k) + 1) + '</p><p class="word' + (opt.word ? "" : " hide") + '" id="rw" title="Touche pour voir le mot">' + esc(FR(w)) + "</p></div>";
+    $("#rw", c).onclick = e => e.target.classList.remove("hide");
+    if (fresh) { flash(c, "pop"); speak(FR(w)); }
+    cur = k; grid();
+  }
+  function grid() {
+    $("#cnt", act).textContent = called.length + " / " + all.length;
+    $("#grid", act).innerHTML = called.map((k, i) => '<button data-k="' + k + '" class="' + (i === called.length - 1 && k === cur ? "cur" : "") + '" aria-label="' + esc(FR(all[k])) + '">' + pic(all[k]) + "<b>" + (i + 1) + "</b></button>").join("") +
+      "<i></i>".repeat(Math.max(0, all.length - called.length));
+  }
+  $("#grid", act).onclick = e => { const b = e.target.closest("button"); if (b) { show(+b.dataset.k, false); speak(FR(all[+b.dataset.k])); } };
+  cv.onclick = press; $("#hub", act).onclick = press; $("#go", act).onclick = press;
+  const onKey = e => {
+    if (!act.isConnected) { document.removeEventListener("keydown", onKey); return; }
+    if (e.code !== "Space" || e.repeat || (e.target.closest && e.target.closest("input, textarea, select"))) return;
+    e.preventDefault(); press();
+  };
+  document.addEventListener("keydown", onKey);
+  $("#rsay", act).onclick = () => { if (cur >= 0) speak(FR(all[cur])); };
+  $("#undo", act).onclick = () => {
+    if (!called.length || state === "stopping") return;
+    called.pop(); save(); cur = called.length ? called[called.length - 1] : -1; show(cur, false); build(); state = "spin"; setGo("✋ Arrête !", false); $("#hub", act).textContent = "STOP";
+  };
+  let armed = false;
+  $("#reset", act).onclick = () => {
+    const b = $("#reset", act);
+    if (!armed) { armed = true; b.textContent = "Sûr ? Touche encore"; setTimeout(() => { armed = false; if (b.isConnected) b.textContent = "🔁 Nouvelle partie"; }, 3000); return; }
+    armed = false; b.textContent = "🔁 Nouvelle partie";
+    if (state === "stopping") return;
+    called = []; cur = -1; save(); show(-1); build(); state = "spin"; setGo("✋ Arrête !", false); $("#hub", act).textContent = "STOP";
+  };
+  $$(".rb-opts input", act).forEach(i => i.onchange = () => {
+    opt[i.dataset.o] = i.checked; save();
+    if (i.dataset.o === "remove" && state === "spin") build();
+    if (i.dataset.o === "word") { const w = $("#rw", act); if (w) w.classList.toggle("hide", !opt.word); }
+  });
+  build(); show(cur, false);
+  if (called.length >= all.length && opt.remove) { state = "stopped"; setGo("Partie finie 🎉", true); $("#hub", act).textContent = "🎉"; }
+  requestAnimationFrame(frame);
+}
+
+const VIEWS = { ecoute, lis, trouve, trace, colorie, trie, points, associe, memoire, phrase, jacques, manque, lettre, enregistre, pendu, cherche, vraifaux, dessine, bingo, tourne, des, magasin, histoires, roue };
 function route(keep) {
   const id = (location.hash || "").slice(1);
   if (!keep) { IDX.ecoute = 0; IDX.trace = 0; }
